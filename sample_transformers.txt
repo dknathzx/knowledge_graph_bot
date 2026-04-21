@@ -1,0 +1,29 @@
+Transformer Architecture and Attention Mechanisms
+
+The Transformer model is a deep learning architecture introduced in the paper "Attention Is All You Need." It relies entirely on attention mechanisms, discarding recurrence and convolution.
+
+The core component of a Transformer is the multi-head self-attention mechanism. Self-attention allows the model to relate different positions of a single sequence to compute a representation of the sequence. Each attention head computes attention scores using Query, Key, and Value matrices derived from the input embeddings.
+
+Scaled dot-product attention is computed as: Attention(Q, K, V) = softmax(QK^T / sqrt(d_k)) * V. The scaling factor sqrt(d_k) prevents the dot products from growing too large, which would push the softmax into regions with vanishingly small gradients.
+
+A Transformer encoder consists of a stack of identical layers. Each layer has two sublayers: a multi-head self-attention sublayer and a position-wise feed-forward sublayer. Residual connections are applied around each sublayer, followed by layer normalization.
+
+The Transformer decoder also has a stack of identical layers, but includes a third sublayer: a cross-attention mechanism that attends over the encoder's output. This allows the decoder to focus on relevant parts of the input sequence when generating each token.
+
+Positional encoding is added to the input embeddings to inject information about the relative or absolute position of tokens. Since the Transformer contains no recurrence, positional encodings allow the model to understand token order.
+
+BERT (Bidirectional Encoder Representations from Transformers) uses only the encoder portion of the Transformer. It is pretrained using masked language modeling and next sentence prediction. BERT produces contextual embeddings that depend on the full sequence context.
+
+GPT (Generative Pretrained Transformer) uses only the decoder portion with causal (left-to-right) self-attention. GPT is pretrained using next-token prediction and is well-suited for generative tasks.
+
+Fine-tuning adapts a pretrained model to a specific downstream task. It requires only a small labeled dataset and significantly fewer compute resources than training from scratch.
+
+The feed-forward sublayer in each Transformer layer consists of two linear transformations with a ReLU activation in between. This sublayer operates position-wise, applying the same transformation independently to each position.
+
+Dropout is applied to the outputs of each sublayer before adding the residual connection. It acts as a regularizer, reducing overfitting during training.
+
+Layer normalization stabilizes the training of deep networks by normalizing the inputs across features. It is applied after the residual connection in each sublayer.
+
+Transformers depend on large amounts of training data to perform well. The attention mechanism has quadratic complexity with respect to sequence length, making very long sequences expensive to process. Sparse attention and linear attention variants have been proposed to address this limitation.
+
+Transfer learning with Transformers has revolutionized NLP. Models pretrained on large corpora can be fine-tuned for classification, question answering, summarization, machine translation, and many other tasks with state-of-the-art results.

@@ -1,0 +1,10 @@
+cat > .gitignore << 'EOF'
+__pycache__/
+*.pyc
+.env
+*.faiss
+*.pkl
+/data/
+/uploads/
+.streamlit/secrets.toml
+EOF
